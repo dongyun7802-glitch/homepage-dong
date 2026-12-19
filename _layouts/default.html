@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ site.title }} 포트폴리오</title>
+<meta name="description" content="{{ site.data.profile.title }} {{ site.data.profile.name }}. {{ site.data.profile.tagline }}">
+<meta property="og:title" content="{{ site.data.profile.name }} 포트폴리오">
+<meta property="og:image" content="{{ '/assets/images/bomi-cover.jpg' | absolute_url }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="#top"><i aria-hidden="true"></i>{{ site.data.profile.name }}</a>
+  <nav aria-label="주요 메뉴"><ul>
+    <li><a href="#featured">대표작</a></li>
+    <li><a href="#work">작품</a></li>
+    <li><a href="#about">소개</a></li>
+    <li><a href="#skills">기술</a></li>
+  </ul></nav>
+  <a class="btn primary sm" href="#contact">문의하기</a>
+</div></header>
+
+<main id="top">
+{{ content }}
+</main>
+
+<footer><div class="wrap">
+  <div class="cols">
+    <div><a class="brand" href="#top"><i aria-hidden="true"></i>{{ site.data.profile.name }}</a><p style="margin-top:12px">{{ site.data.profile.nameEn }}<br>{{ site.data.profile.location }}</p></div>
+    <div><h4>둘러보기</h4><ul><li><a href="#featured">대표작</a></li><li><a href="#work">작품</a></li><li><a href="#about">소개</a></li></ul></div>
+    <div><h4>연락</h4><ul><li><a href="mailto:{{ site.data.profile.email }}">이메일</a></li>{% for s in site.data.profile.social %}<li><a href="{{ s.url }}">{{ s.label }}</a></li>{% endfor %}</ul></div>
+    <div><h4>자료</h4><ul>{% for p in site.data.projects.projects %}{% if p.attachment %}<li><a href="{{ p.attachment.file | relative_url }}">그림책 PDF</a></li>{% endif %}{% endfor %}</ul></div>
+  </div>
+  <p class="notice">※ 이 사이트의 인물·단체·연락처·수상 내역은 홈페이지 제작 실습을 위한 가상 데이터입니다.</p>
+</div></footer>
+</body>
+</html>

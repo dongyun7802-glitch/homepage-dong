@@ -1,0 +1,11 @@
+title: 한아림
+description: 어린이 그림책 작가 · 일러스트레이터 한아림의 포트폴리오
+lang: ko
+url: "https://dongyun7802-glitch.github.io"
+baseurl: "/homepage-dong"
+plugins:
+  - jekyll-seo-tag
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md

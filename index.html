@@ -1,0 +1,99 @@
+---
+layout: default
+---
+{% assign p = site.data.profile %}
+{% assign featured = site.data.projects.projects | where: "featured", true | first %}
+<section class="hero"><div class="wrap">
+  <div>
+    <p class="eyebrow">{{ p.title }}</p>
+    <h1>작은 용기가 <em>밤하늘</em>을 밝히는 이야기를 그립니다.</h1>
+    <p class="lead">6~8세 어린이를 위한 그림책을 쓰고 그립니다. 아이가 혼자 읽어도, 어른이 소리 내어 읽어 주어도 좋은 이야기를 만듭니다.</p>
+    <div class="cta">
+      <a class="btn primary" href="#featured">대표작 보기 →</a>
+      <a class="btn ghost" href="#contact">협업 문의</a>
+    </div>
+  </div>
+  <div class="hero-art">
+    <img src="{{ featured.thumbnail | relative_url }}" alt="보름달 아래 언덕에서 반딧불이를 올려다보는 아기 토끼 보미">
+    <span class="chip a"><b></b>수채화 질감</span>
+    <span class="chip b"><b></b>그림책 12쪽</span>
+    <span class="chip c"><b></b>2026 신작</span>
+  </div>
+</div></section>
+
+<div class="strip"><div class="wrap">
+  <small>작업에 쓰는 도구</small>
+  <span class="t">Photoshop</span><span class="t">Illustrator</span><span class="t">Figma</span><span class="t">InDesign</span><span class="t">ChatGPT ImageGen</span><span class="t">Codex CLI</span>
+</div></div>
+
+<section class="stat">
+  <div class="wrap">
+    <blockquote>{% for a in p.awards %}<span class="nw">{{ a.year }} {{ a.name | replace: "가상 ", "" | replace: "우수상", "<mark>우수상</mark>" | replace: "신진작가상", "<mark>신진작가상</mark>" }}</span>{% unless forloop.last %}<br>{% endunless %}{% endfor %}</blockquote>
+    <cite>가상 수상 내역</cite>
+  </div>
+</section>
+
+<section class="row" id="featured"><div class="wrap">
+  <div class="copy">
+    <p class="eyebrow">대표작 · {{ featured.year }}</p>
+    <h2>{{ featured.title }}</h2>
+    <p>{{ featured.summary }}</p>
+    <p>글 쪽과 그림 쪽이 짝을 이루는 펼침면 구조로, 글 쪽은 큰 글씨로 구성했습니다. 삽화는 표지를 기준 이미지로 삼아 캐릭터와 화풍의 일관성을 지켰습니다.</p>
+    <div class="meta"><span><b>글·그림</b> {{ p.name }}</span><span><b>출판</b> {{ featured.publisher }}</span><span><b>판형</b> {{ featured.format }}</span></div>
+    <ul class="tags">{% for t in featured.tools %}<li>{{ t }}</li>{% endfor %}</ul>
+    <a class="btn primary" href="{{ featured.attachment.file | relative_url }}" target="_blank" rel="noopener">{{ featured.attachment.label }}</a>
+  </div>
+  <div class="book" role="group" aria-label="{{ featured.title }} 삽화">
+    {% for img in featured.images %}<img src="{{ img | relative_url }}" alt="{{ featured.title }} 삽화 {{ forloop.index }}">{% endfor %}
+  </div>
+</div></section>
+
+<section class="steps"><div class="wrap">
+  <p class="eyebrow">작업 과정</p>
+  <h2>이야기에서 PDF 그림책까지, 네 걸음.</h2>
+  <ol>
+    <li><span>1</span><h3>이야기 쓰기</h3><p>6~8세 눈높이에 맞춰 글을 쓰고 스토리보드를 그립니다.</p></li>
+    <li><span>2</span><h3>기준 이미지</h3><p>표지를 먼저 만들어 캐릭터와 화풍의 기준으로 삼습니다.</p></li>
+    <li><span>3</span><h3>삽화 생성</h3><p>ImageGen 프롬프트를 직접 설계하고, 연출은 작가가 맡습니다.</p></li>
+    <li><span>4</span><h3>조판과 출판</h3><p>HTML/CSS로 A4 조판 후 PDF로 출력합니다. 22MB 원본을 2.2MB로 줄였습니다.</p></li>
+  </ol>
+</div></section>
+
+<section class="work" id="work"><div class="wrap">
+  <p class="eyebrow">작품</p>
+  <h2>그림책에서 벽화까지</h2>
+  <div class="cards">
+    {% for w in site.data.projects.projects %}{% unless w.featured %}
+    <article class="card"><div class="swatch"></div><span class="cat">{{ w.category }} · {{ w.role | join: " " }}</span><h3>{{ w.title }}</h3><p>{{ w.summary }}</p><span class="yr">{{ w.year }}{% if w.publisher %} · {{ w.publisher }}{% endif %} · {{ w.format }}</span></article>
+    {% endunless %}{% endfor %}
+  </div>
+</div></section>
+
+<section class="about" id="about"><div class="wrap">
+  <div>
+    <p class="eyebrow">소개</p>
+    <h2>{{ p.name }}</h2>
+    <p>{{ p.about }}</p>
+  </div>
+  <ul class="facts">
+    {% for e in p.education %}<li><small>학력</small>{{ e.school }} {{ e.major }} <span>· {{ e.period }}</span></li>{% endfor %}
+    {% for a in p.awards %}<li><small>{{ a.year }} 수상</small>{{ a.name }} <span>· {{ a.work }}</span></li>{% endfor %}
+  </ul>
+</div></section>
+
+<section class="skills" id="skills"><div class="wrap">
+  <p class="eyebrow">기술</p>
+  <h2>손으로 그리고, 도구로 완성합니다.</h2>
+  <div class="skillgrid">
+    {% for g in site.data.skills.skills %}<div><h3>{{ g.group }}</h3><ul>{% for i in g.items %}<li>{{ i }}</li>{% endfor %}</ul></div>{% endfor %}
+  </div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap"><div class="box">
+  <h2>다음 이야기를 함께 그려요.</h2>
+  <p>그림책 삽화, 교육 콘텐츠, 벽화 협업을 기다립니다.</p>
+  <div class="cta">
+    <a class="btn" href="mailto:{{ p.email }}">{{ p.email }}</a>
+    {% for s in p.social %}<a class="btn line" href="{{ s.url }}">{{ s.label }}</a>{% endfor %}
+  </div>
+</div></div></section>
