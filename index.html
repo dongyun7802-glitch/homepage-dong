@@ -14,8 +14,8 @@ layout: default
     </div>
   </div>
   <div class="hero-art">
-    <img src="{{ featured.thumbnail | relative_url }}" alt="보름달 아래 언덕에서 반딧불이를 올려다보는 아기 토끼 보미">
-    <span class="chip a"><b></b>수채화 질감</span>
+    <img src="{{ featured.thumbnail | relative_url }}" alt="보름달 아래 언덕에서 반딧불이를 올려다보는 아기 호랑이 랑이">
+    <span class="chip a"><b></b>따뜻한 일러스트</span>
     <span class="chip b"><b></b>그림책 12쪽</span>
     <span class="chip c"><b></b>2026 신작</span>
   </div>
@@ -38,7 +38,7 @@ layout: default
     <p class="eyebrow">대표작 · {{ featured.year }}</p>
     <h2>{{ featured.title }}</h2>
     <p>{{ featured.summary }}</p>
-    <p>글 쪽과 그림 쪽이 짝을 이루는 펼침면 구조로, 글 쪽은 큰 글씨로 구성했습니다. 삽화는 표지를 기준 이미지로 삼아 캐릭터와 화풍의 일관성을 지켰습니다.</p>
+    <p>글 쪽과 그림 쪽이 짝을 이루는 펼침면 구조로, 글 쪽은 큰 글씨로 구성했습니다. 삽화는 표지를 기준으로 캐릭터와 색감의 일관성을 지켰습니다.</p>
     <div class="meta"><span><b>글·그림</b> {{ p.name }}</span><span><b>출판</b> {{ featured.publisher }}</span><span><b>판형</b> {{ featured.format }}</span></div>
     <ul class="tags">{% for t in featured.tools %}<li>{{ t }}</li>{% endfor %}</ul>
     <a class="btn primary" href="{{ featured.attachment.file | relative_url }}" target="_blank" rel="noopener">{{ featured.attachment.label }}</a>
@@ -53,9 +53,9 @@ layout: default
   <h2>이야기에서 PDF 그림책까지, 네 걸음.</h2>
   <ol>
     <li><span>1</span><h3>이야기 쓰기</h3><p>6~8세 눈높이에 맞춰 글을 쓰고 스토리보드를 그립니다.</p></li>
-    <li><span>2</span><h3>기준 이미지</h3><p>표지를 먼저 만들어 캐릭터와 화풍의 기준으로 삼습니다.</p></li>
-    <li><span>3</span><h3>삽화 생성</h3><p>ImageGen 프롬프트를 직접 설계하고, 연출은 작가가 맡습니다.</p></li>
-    <li><span>4</span><h3>조판과 출판</h3><p>HTML/CSS로 A4 조판 후 PDF로 출력합니다. 22MB 원본을 2.2MB로 줄였습니다.</p></li>
+    <li><span>2</span><h3>기준 이미지</h3><p>표지를 먼저 그려 캐릭터와 색감의 기준으로 삼습니다.</p></li>
+    <li><span>3</span><h3>삽화 그리기</h3><p>같은 호랑이 랑이를 장면마다 SVG 벡터로 그립니다.</p></li>
+    <li><span>4</span><h3>조판과 출판</h3><p>HTML/CSS로 A4 조판 후 PDF로 출력합니다. 12쪽, 0.4MB의 가벼운 파일입니다.</p></li>
   </ol>
 </div></section>
 
